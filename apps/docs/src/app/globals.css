@@ -1,0 +1,389 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Registry components live outside this app — Tailwind must scan them too,
+ * or their unique classes (e.g. the sidebars' dark-mode surfaces) never emit. */
+@source "../../../../packages/registry/src";
+
+/* Class-based dark mode (driven by next-themes) — Tailwind v4 custom variant. */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens. Light is the default; `.dark` overrides. A single violet
+ * accent carries the whole brand (à la a one-color editorial site). Everything
+ * downstream — components, chrome, framed sections, backdrops — reads these,
+ * so /themes can retint the entire site by rewriting a handful of variables.
+ */
+:root,
+.light {
+  --radius: 0.85rem;
+
+  --background: oklch(0.99 0.002 292);
+  --foreground: oklch(0.16 0.01 292);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.16 0.01 292);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.16 0.01 292);
+
+  --primary: oklch(0.55 0.24 292);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.97 0.004 292);
+  --secondary-foreground: oklch(0.22 0.01 292);
+  --muted: oklch(0.97 0.004 292);
+  --muted-foreground: oklch(0.52 0.02 292);
+  --accent: oklch(0.96 0.02 292);
+  --accent-foreground: oklch(0.36 0.14 292);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+
+  --border: oklch(0.9 0.006 292);
+  --input: oklch(0.9 0.006 292);
+  --ring: oklch(0.55 0.24 292);
+
+  /* Consumed by @evaui/shimmer-button (also declared in its registry cssVars). */
+  --shimmer-color: oklch(1 0 0 / 0.6);
+
+  --chart-1: oklch(0.55 0.24 292);
+  --chart-2: oklch(0.6 0.15 160);
+  --chart-3: oklch(0.72 0.16 70);
+  --chart-4: oklch(0.55 0.2 255);
+  --chart-5: oklch(0.6 0.22 15);
+
+  /* Glass + spatial surfaces. */
+  --glass-bg: oklch(1 0 0 / 62%);
+  --glass-bg-strong: oklch(1 0 0 / 82%);
+  --glass-border: oklch(0.16 0.01 292 / 10%);
+  --glass-highlight: oklch(1 0 0 / 70%);
+  --glass-shadow: oklch(0.2 0.03 292 / 12%);
+
+  /* Line + hairline colors for framed islands and grid backdrops. */
+  --line: oklch(0.16 0.01 292 / 8%);
+  --line-strong: oklch(0.16 0.01 292 / 14%);
+
+  --aurora-1: oklch(0.62 0.22 292 / 22%);
+  --aurora-2: oklch(0.68 0.18 250 / 16%);
+  --aurora-3: oklch(0.72 0.18 330 / 14%);
+  --noise-opacity: 0.03;
+}
+
+.dark {
+  --background: oklch(0.09 0.006 292);
+  --foreground: oklch(0.98 0.002 292);
+  --card: oklch(0.13 0.008 292);
+  --card-foreground: oklch(0.98 0.002 292);
+  --popover: oklch(0.13 0.008 292);
+  --popover-foreground: oklch(0.98 0.002 292);
+
+  --primary: oklch(0.68 0.2 292);
+  --primary-foreground: oklch(0.1 0.02 292);
+  --secondary: oklch(0.2 0.008 292);
+  --secondary-foreground: oklch(0.98 0.002 292);
+  --muted: oklch(0.18 0.008 292);
+  --muted-foreground: oklch(0.68 0.02 292);
+  --accent: oklch(0.24 0.03 292);
+  --accent-foreground: oklch(0.92 0.03 292);
+
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.68 0.2 292);
+
+  --shimmer-color: oklch(1 0 0 / 0.35);
+
+  --glass-bg: oklch(0.18 0.01 292 / 45%);
+  --glass-bg-strong: oklch(0.13 0.008 292 / 72%);
+  --glass-border: oklch(1 0 0 / 9%);
+  --glass-highlight: oklch(1 0 0 / 6%);
+  --glass-shadow: oklch(0 0 0 / 50%);
+
+  --line: oklch(1 0 0 / 6%);
+  --line-strong: oklch(1 0 0 / 11%);
+
+  --aurora-1: oklch(0.55 0.24 292 / 40%);
+  --aurora-2: oklch(0.5 0.2 255 / 28%);
+  --aurora-3: oklch(0.55 0.22 330 / 24%);
+  --noise-opacity: 0.055;
+}
+
+/*
+ * Map tokens to Tailwind's color/utility namespaces (CSS-first config — no
+ * tailwind.config.js). `bg-primary`, `text-brand`, `rounded-lg`, `ring-ring`,
+ * `font-display`, etc. all resolve from here.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-shimmer: var(--shimmer-color);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-glass: var(--glass-bg);
+  --color-glass-border: var(--glass-border);
+  --color-line: var(--line);
+
+  /* Brand alias — every "brand" utility follows the themeable accent. */
+  --color-brand: var(--primary);
+  --color-brand-foreground: var(--primary-foreground);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 5px);
+  --radius-2xl: calc(var(--radius) + 12px);
+  --radius-3xl: calc(var(--radius) + 22px);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-space), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-aurora: aurora-shift 22s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-slow: marquee 65s linear infinite;
+}
+
+/* Keyframes referenced by the --animate-* theme variables above (Tailwind v4
+   resolves `animate-*` utilities to these by name; must live top-level). */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes aurora-shift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(3%, -4%) scale(1.05);
+  }
+  66% {
+    transform: translate(-3%, 3%) scale(0.98);
+  }
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes bar-pulse {
+  0%,
+  100% {
+    transform: scaleY(var(--bar-scale, 0.4));
+    opacity: 1;
+  }
+  50% {
+    transform: scaleY(calc(var(--bar-scale, 0.4) + 0.12));
+    opacity: 0.85;
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  50% {
+    opacity: var(--star-opacity, 0.7);
+    transform: scale(1.25);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    letter-spacing: -0.011em;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklch, var(--primary) 30%, transparent);
+  }
+
+  /* Hide scrollbars site-wide (scrolling stays fully functional). */
+  html {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* legacy Edge */
+  }
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+  }
+
+  /* Interactive elements get the pointer cursor consistently. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+}
+
+/* ---------------------------------------------------------------------- *
+ * Glassmorphism
+ * ---------------------------------------------------------------------- */
+
+@utility glass {
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 1px 0 0 var(--glass-highlight) inset, 0 1px 24px -8px var(--glass-shadow);
+}
+
+@utility glass-strong {
+  background-color: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: 0 1px 0 0 var(--glass-highlight) inset, 0 8px 40px -12px var(--glass-shadow);
+}
+
+/* Cursor-following radial highlight for glass/framed surfaces. */
+@utility spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(
+    340px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    color-mix(in oklch, var(--primary) 22%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Accent glow used behind CTAs and framed panels. */
+@utility glow-brand {
+  box-shadow: 0 0 60px -12px color-mix(in oklch, var(--primary) 55%, transparent);
+}
+
+/* ---------------------------------------------------------------------- *
+ * Spatial backgrounds
+ * ---------------------------------------------------------------------- */
+
+/* Dotted grid (used by component preview surfaces). */
+@utility bg-grid {
+  background-image: radial-gradient(
+    color-mix(in oklch, var(--foreground) 10%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+/* Crosshatch line grid (framed section backdrops). */
+@utility bg-lines {
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Layered mesh-gradient "aurora" backdrop. */
+@utility bg-aurora {
+  background-image: radial-gradient(38% 38% at 18% 22%, var(--aurora-1), transparent 70%),
+    radial-gradient(42% 42% at 85% 15%, var(--aurora-2), transparent 70%),
+    radial-gradient(46% 46% at 60% 90%, var(--aurora-3), transparent 70%);
+}
+
+/* Film-grain texture, blended over surfaces for depth. Host must establish a
+   positioning context; this utility deliberately doesn't set `position`. */
+@utility bg-noise {
+  overflow: hidden;
+}
+.bg-noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--noise-opacity);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Edge-fade masks for backdrops and marquees. */
+@utility mask-fade-y {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+}
+@utility mask-fade-x {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Respect reduced-motion for all GSAP/Motion/CSS flourishes. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

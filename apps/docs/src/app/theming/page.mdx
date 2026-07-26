@@ -1,0 +1,68 @@
+export const metadata = {
+  title: "Theming",
+  description: "Theme evaui with CSS variables and Tailwind v4's CSS-first configuration.",
+};
+
+# Theming
+
+evaui uses CSS variables for theming, mapped into Tailwind v4's color system with `@theme inline`.
+There is no `tailwind.config.js` — configuration lives in your CSS.
+
+## Token model
+
+Colors are defined once as CSS variables on `:root` (light) and `.dark`, then exposed to Tailwind:
+
+```css
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --primary: oklch(0.55 0.24 292);
+  --primary-foreground: oklch(0.985 0 0);
+  /* …border, input, ring, muted, accent, destructive, card, popover… */
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --primary: oklch(0.72 0.18 292);
+  /* … */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  /* … */
+}
+```
+
+Utilities like `bg-primary`, `text-muted-foreground`, and `ring-ring` all resolve from these
+variables. Change a token and every component retints at once.
+
+## Dark mode
+
+Dark mode is class-based, driven by [next-themes](https://github.com/pacocoursey/next-themes). The
+custom variant wires Tailwind's `dark:` prefix to the `.dark` class:
+
+```css
+@custom-variant dark (&:is(.dark *));
+```
+
+## Component-scoped variables
+
+Some components ship their own tokens via the registry's `cssVars`. The shimmer button, for
+example, declares `--shimmer-color`, which is added to your CSS when you install it:
+
+```css
+:root {
+  --shimmer-color: oklch(1 0 0 / 0.6);
+}
+```
+
+Override it anywhere to recolor the shimmer without touching the component.
+
+## Build your own theme
+
+The [Themes](/themes) page lets you pick an accent and radius, preview it live across real
+components, and copy a ready-to-paste CSS block into your `globals.css`.

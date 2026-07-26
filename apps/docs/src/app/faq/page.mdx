@@ -1,0 +1,51 @@
+export const metadata = {
+  title: "FAQ",
+  description: "Frequently asked questions about the evaui registry.",
+};
+
+# FAQ
+
+## Is evaui an npm package?
+
+No. evaui is a registry, not a runtime library. There is nothing to add to your `dependencies`.
+Components are copied into your project as source via the `shadcn` CLI, and from that point they are
+your code.
+
+## What does `@evaui/button` mean?
+
+`@evaui` is a namespace you register in your `components.json`. It maps to our registry URL. When
+the CLI sees `@evaui/button`, it substitutes `button` into the URL template and fetches the item.
+Bare names without a namespace (like `button`) still resolve to shadcn's built-in components — the
+two never collide.
+
+## Do I need shadcn installed first?
+
+You need a shadcn-initialized project: Tailwind v4, a `components.json`, and a `cn` utility. Run
+`bunx shadcn@latest init` if you're starting fresh. See [Installation](/installation).
+
+## How do updates work?
+
+They don't happen automatically — that's the point. To pull a newer version of a component, re-run
+the add command with `--overwrite`. Because the code is yours, you decide when (and whether) to take
+changes.
+
+## Does it support Tailwind v3?
+
+evaui targets Tailwind v4 with CSS-first configuration and `oklch` color tokens. Tailwind v3 is not
+supported.
+
+## Which package manager should I use?
+
+evaui is developed with [Bun](https://bun.sh) end to end, and the docs use `bunx`. The registry
+itself is package-manager agnostic on the consuming side — the CLI writes files, it doesn't dictate
+your toolchain.
+
+## Is it accessible?
+
+Yes. Interactive components are built on Radix primitives with correct ARIA attributes, keyboard
+navigation, and visible focus states. Accessibility is a requirement, not an afterthought.
+
+## Can I self-host the registry?
+
+Absolutely — it's open source. The `registry.json` and per-item JSON are static files emitted by the
+build pipeline. Serve them from anywhere and point a namespace at your URL.

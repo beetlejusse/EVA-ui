@@ -1,0 +1,56 @@
+export const metadata = {
+  title: "CLI",
+  description: "The shadcn CLI commands you'll use with the evaui registry.",
+};
+
+# CLI
+
+evaui does not ship a custom CLI. Everything goes through the standard `shadcn` CLI, run with
+`bunx`.
+
+## add
+
+Install a component (and its resolved dependencies) into your project:
+
+```bash
+bunx shadcn@latest add @evaui/button
+```
+
+Add several at once:
+
+```bash
+bunx shadcn@latest add @evaui/button @evaui/shimmer-button
+```
+
+Registry dependencies resolve transitively. Adding `@evaui/shimmer-button` also installs
+`@evaui/button` and `@evaui/utils` if they aren't already present.
+
+### Useful flags
+
+| Flag | Description |
+| --- | --- |
+| `--overwrite` | Overwrite existing files instead of prompting. |
+| `--path <path>` | Write components to a custom path. |
+| `--yes` | Skip confirmation prompts. |
+
+## init
+
+Set up shadcn in a fresh project before adding components:
+
+```bash
+bunx shadcn@latest init
+```
+
+## Resolving from a URL
+
+The namespace is a convenience. You can always add a component by its full registry URL, which is
+handy in CI or one-off scripts:
+
+```bash
+bunx shadcn@latest add https://evaui.dev/r/button.json
+```
+
+## The registry index
+
+The full list of items is served at [`/r/registry.json`](/r/registry.json). Each item is available
+at `/r/<name>.json`.

@@ -1,0 +1,89 @@
+export const metadata = {
+  title: "Installation",
+  description: "Register the @evaui namespace in components.json and add your first component.",
+};
+
+# Installation
+
+evaui installs through the `shadcn` CLI. You need a project that already has shadcn initialized
+(Tailwind v4, a `components.json`, and a `cn` helper). If you don't, run the init first.
+
+## 1. Initialize shadcn (if needed)
+
+```bash
+bunx shadcn@latest init
+```
+
+This creates `components.json` and wires up your Tailwind + path aliases.
+
+## 2. Register the @evaui namespace
+
+Add the `registries` field to your `components.json`. This maps the `@evaui` namespace to our
+registry URL. The `{name}` placeholder is replaced with the component name at install time.
+
+```json
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "tailwind": {
+    "css": "app/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
+  "aliases": {
+    "components": "@/components",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "utils": "@/lib/utils"
+  },
+  "registries": {
+    "@evaui": "https://evaui.dev/r/{name}.json"
+  }
+}
+```
+
+For local development against a running instance of this site, point the namespace at localhost
+instead:
+
+```json
+{
+  "registries": {
+    "@evaui": "http://localhost:3000/r/{name}.json"
+  }
+}
+```
+
+## 3. Add a component
+
+```bash
+bunx shadcn@latest add @evaui/button
+```
+
+The CLI fetches `button.json`, installs its npm dependencies
+(`@radix-ui/react-slot`, `class-variance-authority`), resolves its registry dependency
+(`@evaui/utils` → your `lib/utils.ts`), and writes `button.tsx` into your `ui` alias.
+
+Add the animated button, and its dependency chain resolves automatically —
+`@evaui/shimmer-button` pulls in `@evaui/button`, which pulls in `@evaui/utils`:
+
+```bash
+bunx shadcn@latest add @evaui/shimmer-button
+```
+
+## 4. Use it
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { ShimmerButton } from "@/components/ui/shimmer-button";
+
+export function Example() {
+  return (
+    <div className="flex gap-3">
+      <Button>Click me</Button>
+      <ShimmerButton>Get started</ShimmerButton>
+    </div>
+  );
+}
+```
+
+That's it. The components are now yours — edit them freely.
