@@ -1,0 +1,33 @@
+{
+  "name": "evaui",
+  "private": true,
+  "version": "0.1.0",
+  "description": "evaui — a shadcn-registry-compatible, copy-paste UI component library.",
+  "type": "module",
+  "packageManager": "bun@1.1.22",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "registry:build": "turbo run build --filter=@evaui/registry-build",
+    "registry:validate": "bun run --filter=@evaui/registry-build validate",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "check": "turbo run typecheck lint test && bun run registry:validate"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@changesets/cli": "^2.27.11",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
