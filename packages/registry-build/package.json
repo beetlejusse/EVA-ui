@@ -1,0 +1,31 @@
+{
+  "name": "@evaui/registry-build",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Build pipeline: compiles evaui component sources into shadcn-compatible served JSON, validating every item against @evaui/schema.",
+  "type": "module",
+  "bin": {
+    "evaui-registry-build": "./src/build.ts"
+  },
+  "scripts": {
+    "build": "bun src/build.ts",
+    "validate": "bun src/validate.ts",
+    "check": "bun src/check-cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "clean": "rm -rf .turbo dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@evaui/registry": "workspace:*",
+    "@evaui/schema": "workspace:*",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.1.18",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.3"
+  }
+}

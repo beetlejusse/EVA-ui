@@ -1,0 +1,14 @@
+# evaui uses Bun as the sole runtime and package manager.
+# See https://bun.sh/docs/runtime/bunfig
+
+[install]
+# Use exact workspace protocol resolution and a deterministic lockfile.
+exact = false
+peer = true
+
+[install.cache]
+disable = false
+
+[test]
+# Bun's native test runner. `bun test` picks up *.test.ts across the workspace.
+coverage = false

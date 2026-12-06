@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "preserve",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["react", "react-dom"],
+    "noEmit": true,
+    "paths": {
+      "@/lib/utils": ["./src/lib/utils.ts"],
+      "@/lib/*": ["./src/lib/*"],
+      "@/components/ui/*": ["./src/ui/*"],
+      "@/registry/*": ["./src/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}
