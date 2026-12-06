@@ -162,8 +162,6 @@
   --animate-float: float 6s ease-in-out infinite;
   --animate-float-slow: float 9s ease-in-out infinite;
   --animate-aurora: aurora-shift 22s ease-in-out infinite;
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-marquee-slow: marquee 65s linear infinite;
 }
 
 /* Keyframes referenced by the --animate-* theme variables above (Tailwind v4
@@ -189,12 +187,30 @@
     transform: translate(-3%, 3%) scale(0.98);
   }
 }
+/* Consumed by @evaui/marquee (also declared in its registry css). */
 @keyframes marquee {
   from {
     transform: translateX(0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translateX(-100%);
+  }
+}
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+/* Consumed by @evaui/progress (also declared in its registry css). */
+@keyframes progress-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
   }
 }
 @keyframes bar-pulse {

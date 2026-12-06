@@ -2,6 +2,7 @@ import { ArrowRight, Download, Heart, Loader2 } from "@/components/icons";
 import { Button, ShimmerButton } from "@evaui/registry";
 import type { ReactNode } from "react";
 
+import { MarqueeCardsDemo, MarqueeRowsDemo, MarqueeVerticalDemo } from "./marquee-demos";
 import { NavbarCustomGroupsDemo, NavbarDemo } from "./navbar-demos";
 import { SidebarDemo, SidebarV2Demo } from "./sidebar-demos";
 
@@ -81,6 +82,12 @@ export const demos: Record<string, ReactNode> = {
   "sidebar-preview": <SidebarDemo />,
   "sidebar-v2": <SidebarV2Demo />,
   "sidebar-v2-preview": <SidebarV2Demo />,
+
+  // Marquee ------------------------------------------------------------------
+  marquee: <MarqueeRowsDemo />,
+  "marquee-rows": <MarqueeRowsDemo />,
+  "marquee-cards": <MarqueeCardsDemo />,
+  "marquee-vertical": <MarqueeVerticalDemo />,
 };
 
 export function getDemo(name: string): ReactNode {

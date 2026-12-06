@@ -1,5 +1,3 @@
-import { getPublicEntries } from "@evaui/registry/registry";
-
 export interface DocsNavItem {
   title: string;
   href: string;
@@ -13,15 +11,10 @@ export interface DocsNavSection {
 
 /**
  * The docs sidebar. In the standalone docs app, routes live at the root
- * (`/installation`, `/components/button`, …). Prose sections are static; the
- * Components section is derived from the registry manifest so it can't drift.
+ * (`/installation`, `/theming`, …). The component catalog is not part of the
+ * docs: it lives on the main site under `/components`.
  */
 export function getDocsNav(): DocsNavSection[] {
-  const components = getPublicEntries().map((entry) => ({
-    title: entry.item.title ?? entry.item.name,
-    href: `/components/${entry.item.name}`,
-  }));
-
   return [
     {
       title: "Getting Started",
@@ -32,10 +25,6 @@ export function getDocsNav(): DocsNavSection[] {
         { title: "CLI", href: "/cli" },
         { title: "FAQ", href: "/faq" },
       ],
-    },
-    {
-      title: "Components",
-      items: components,
     },
   ];
 }

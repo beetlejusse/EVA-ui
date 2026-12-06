@@ -92,16 +92,18 @@ export function ComponentPreview({
           <div
             data-preview-stage
             className={cn(
-              "relative flex items-center justify-center overflow-hidden rounded-2xl border border-border bg-card/40",
+              "relative flex max-w-full items-center justify-center overflow-hidden rounded-2xl border border-border bg-card/40",
               bleed ? "p-4 sm:p-6" : "p-6 sm:p-10",
+              // `max-w-full` is what keeps a drag from pushing the pane past
+              // the container (and off-screen) — CSS resize honours max-width.
               resizable && "resize-x overflow-auto"
             )}
-            style={{ minHeight: minH, ...(resizable ? { minWidth: "20rem" } : {}) }}
+            style={{ minHeight: minH, ...(resizable ? { minWidth: "min(20rem, 100%)" } : {}) }}
           >
             {/* subtle tinted texture — not a flat black slab */}
             <div className="pointer-events-none absolute inset-0 bg-grid opacity-60" />
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_0%,color-mix(in_oklch,var(--primary)_10%,transparent),transparent)]" />
-            <div className="relative w-full">{bleed ? preview : <div className="flex justify-center">{preview}</div>}</div>
+            <div className="relative w-full min-w-0">{bleed ? preview : <div className="flex justify-center">{preview}</div>}</div>
           </div>
         </div>
       </Tabs.Content>

@@ -14,7 +14,15 @@ evaui installs through the `shadcn` CLI. You need a project that already has sha
 bunx shadcn@latest init
 ```
 
-This creates `components.json` and wires up your Tailwind + path aliases.
+This creates `components.json` and wires up your Tailwind + path aliases. It also adds
+[`tw-animate-css`](https://github.com/Wombosvideo/tw-animate-css) to your global CSS, which the
+overlay and disclosure components (dialog, popover, menus, accordion, and friends) use for their
+enter and exit animations. If you set your project up by hand, add it yourself:
+
+```css
+@import "tailwindcss";
+@import "tw-animate-css";
+```
 
 ## 2. Register the @evaui namespace
 
