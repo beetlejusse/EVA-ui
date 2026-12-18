@@ -3,6 +3,7 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 import { buildRegistry } from "./lib";
+import { STYLES_FILE, writeStyles } from "./styles";
 
 function main() {
   const started = performance.now();
@@ -20,10 +21,14 @@ function main() {
     writeFileSync(join(outDir, `${item.name}.json`), `${JSON.stringify(item, null, 2)}\n`, "utf8");
   }
 
+  // The same CSS a consumer gets on install, for our own apps to import.
+  const stylesChanged = writeStyles(sourceDir, registry.items ?? []);
+
   const ms = (performance.now() - started).toFixed(0);
   console.log(`✓ registry built in ${ms}ms`);
   console.log(`  source: ${sourceDir}`);
   console.log(`  output: ${outDir}`);
+  console.log(`  styles: ${STYLES_FILE} ${stylesChanged ? "updated" : "unchanged"}`);
   console.log(`  items:  registry.json + ${builtItems.map((i) => `${i.name}.json`).join(", ")}`);
 }
 

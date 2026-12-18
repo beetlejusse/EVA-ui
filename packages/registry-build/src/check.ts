@@ -17,8 +17,11 @@ import { stripComments } from "./strip-comments";
  *     (the exact bytes a consumer receives),
  *  2. the manifest's `dependencies` / `registryDependencies` match what the
  *     source actually imports, so an install never misses a package,
- *  3. the shared demo module has the hero demo and one demo per example, and
- *  4. every demo server-renders without throwing or logging a React error.
+ *  3. every custom animation it uses survives an install (see
+ *     `checkAnimations`),
+ *  4. the shared demo module has the hero demo and one demo per example, and
+ *  5. every demo, block, and template server-renders without throwing or
+ *     logging a React error.
  */
 
 export interface CheckOptions {
@@ -106,6 +109,8 @@ function checkSources(entry: RegistryEntry, options: CheckOptions): string[] {
   const issues: string[] = [];
   const npmImports = new Set<string>();
   const registryImports = new Set<string>();
+  const own = ownModules(entry);
+  const items = new Set(options.universe.map((e) => e.item.name));
 
   for (const file of item.files ?? []) {
     const absolute = join(options.sourceDir, file.path);
@@ -127,6 +132,14 @@ function checkSources(entry: RegistryEntry, options: CheckOptions): string[] {
       if (specifier === "@/lib/utils") registryImports.add("utils");
       else if (specifier.startsWith("@/components/ui/")) {
         registryImports.add(specifier.slice("@/components/ui/".length));
+      } else if (own.has(specifier)) {
+        // Another file of the same template: installed together.
+      } else if (
+        specifier.startsWith("@/components/") &&
+        items.has(specifier.slice("@/components/".length))
+      ) {
+        // A block: installs to components/<name>.tsx.
+        registryImports.add(specifier.slice("@/components/".length));
       } else if (specifier.startsWith("@/") || specifier.startsWith(".")) {
         issues.push(
           `${file.path} imports "${specifier}", which a consumer's project will not have`
@@ -171,6 +184,86 @@ function checkSources(entry: RegistryEntry, options: CheckOptions): string[] {
     }
   }
 
+  return issues;
+}
+
+/**
+ * Import specifiers that resolve to one of the item's own files after an
+ * install: a template's parts land in `components/<template>/`.
+ */
+function ownModules(entry: RegistryEntry): Set<string> {
+  const modules = new Set<string>();
+  for (const file of entry.item.files ?? []) {
+    const part = file.target?.match(/^@components\/(.+)\.tsx?$/)?.[1];
+    if (part) modules.add(`@/components/${part}`);
+  }
+  return modules;
+}
+
+/** Keyframes every shadcn project already has (Tailwind and tw-animate-css). */
+const PROVIDED_KEYFRAMES = new Set([
+  "spin",
+  "ping",
+  "pulse",
+  "bounce",
+  "enter",
+  "exit",
+  "accordion-down",
+  "accordion-up",
+  "collapsible-down",
+  "collapsible-up",
+  "caret-blink",
+]);
+
+function declaredKeyframes(entry: RegistryEntry | undefined): string[] {
+  return Object.keys(entry?.item.css ?? {})
+    .filter((key) => key.startsWith("@keyframes "))
+    .map((key) => key.slice("@keyframes ".length).trim());
+}
+
+/**
+ * Custom animations must survive an install.
+ *
+ * The shadcn CLI writes an item's `@keyframes` inside `@theme inline`, and
+ * Tailwind drops keyframes there unless an `animate-[name_…]` class refers to
+ * them. An animation set through an inline style or `[animation-name:…]` would
+ * work on our site and silently do nothing in a consumer's project.
+ */
+function checkAnimations(entry: RegistryEntry, options: CheckOptions): string[] {
+  const issues: string[] = [];
+  const used = new Set<string>();
+
+  for (const file of entry.item.files ?? []) {
+    const absolute = join(options.sourceDir, file.path);
+    if (!existsSync(absolute)) continue;
+    const source = stripComments(readFileSync(absolute, "utf8"));
+    for (const match of source.matchAll(/animate-\[([a-zA-Z][a-zA-Z0-9-]*)_/g)) {
+      if (match[1]) used.add(match[1]);
+    }
+    if (/\banimation(Name)?:\s*["'`]/.test(source) || /\[animation-name:/.test(source)) {
+      issues.push(
+        `${file.path} sets an animation outside an animate-[…] class, so its keyframes would be dropped on install`
+      );
+    }
+  }
+
+  const byName = new Map(options.universe.map((e) => [e.item.name, e]));
+  const own = declaredKeyframes(entry);
+  const available = new Set([...PROVIDED_KEYFRAMES, ...own]);
+  for (const dep of transitiveRegistryDeps(entry.item.name, options.universe)) {
+    for (const name of declaredKeyframes(byName.get(dep))) available.add(name);
+  }
+
+  for (const name of used) {
+    if (!available.has(name)) issues.push(`uses @keyframes ${name} but the item does not ship it`);
+  }
+  if (!options.appLevelDemos?.has(entry.item.name)) {
+    for (const name of own) {
+      if (!used.has(name)) {
+        issues.push(`ships @keyframes ${name} but no animate-[${name}_…] class uses it`);
+      }
+    }
+  }
   return issues;
 }
 
@@ -232,6 +325,32 @@ async function checkDemos(entry: RegistryEntry, options: CheckOptions): Promise<
   return issues;
 }
 
+/** Blocks and templates: the section or page itself must server-render. */
+async function checkPage(entry: RegistryEntry, options: CheckOptions): Promise<string[]> {
+  const issues: string[] = [];
+  const { item } = entry;
+  if (!item.title) issues.push("missing title");
+  if (!item.description) issues.push("missing description");
+
+  const main = item.files?.[0];
+  if (!main) return [...issues, "has no files"];
+  if (entry.kind === "template" && main.type !== "registry:page") {
+    issues.push("the first file of a template must be its page");
+  }
+  const file = join(options.sourceDir, main.path);
+  if (!existsSync(file)) return issues;
+
+  try {
+    const mod = (await import(pathToFileURL(file).href)) as { default?: ComponentType };
+    if (typeof mod.default !== "function")
+      issues.push(`${main.path} must default-export a component`);
+    else if (options.render) issues.push(...renderIssues(item.name, mod.default));
+  } catch (error) {
+    issues.push(`${main.path} failed to load: ${error instanceof Error ? error.message : error}`);
+  }
+  return issues;
+}
+
 /** Docs metadata every public component page relies on. */
 function checkDocs(entry: RegistryEntry): string[] {
   const issues: string[] = [];
@@ -264,8 +383,10 @@ export async function checkEntries(
   const report = new Map<string, string[]>();
 
   for (const entry of entries) {
-    const issues = checkSources(entry, options);
-    if (!entry.hidden) {
+    const issues = [...checkSources(entry, options), ...checkAnimations(entry, options)];
+    if (entry.kind === "block" || entry.kind === "template") {
+      issues.push(...(await checkPage(entry, options)));
+    } else if (!entry.hidden) {
       const appLevel = options.appLevelDemos?.has(entry.item.name) ?? false;
       if (!appLevel) {
         issues.push(...checkDocs(entry));

@@ -1,10 +1,12 @@
 import { describe, expect, it } from "bun:test";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { registry } from "@evaui/registry/registry";
 import ts from "typescript";
 
 import { buildRegistry } from "./lib";
+import { STYLES_FILE, renderStyles } from "./styles";
 
 describe("buildRegistry", () => {
   const result = buildRegistry();
@@ -74,33 +76,28 @@ describe("buildRegistry", () => {
     expect(broken).toEqual([]);
   });
 
-  it("every custom animation a component references ships with its keyframes", () => {
-    // `animate-[name_…]` only works if the consumer's CSS defines `name`; the
-    // item's `css` field is how those keyframes reach their project.
-    // Tailwind and tw-animate-css (part of every shadcn setup) provide these.
-    const provided = new Set([
-      "spin",
-      "ping",
-      "pulse",
-      "bounce",
-      "enter",
-      "exit",
-      "accordion-down",
-      "accordion-up",
-      "collapsible-down",
-      "collapsible-up",
-      "caret-blink",
+  it("keeps the generated stylesheet in sync with the manifest", () => {
+    // Our apps import this file, so it has to match what an install adds.
+    const onDisk = readFileSync(join(result.sourceDir, STYLES_FILE), "utf8");
+    expect(onDisk).toBe(renderStyles(result.registry.items ?? []));
+  });
+
+  it("places keyframes inside @theme, where the shadcn CLI puts them", () => {
+    const css = renderStyles([
+      {
+        name: "probe",
+        type: "registry:ui",
+        css: {
+          "@keyframes probe-spin": { to: { transform: "rotate(1turn)" } },
+          "@property --probe": { syntax: '"<angle>"', inherits: "false", "initial-value": "0deg" },
+        },
+        cssVars: { theme: { probe: "red" }, dark: { probe: "blue" } },
+      },
     ]);
-    const missing: string[] = [];
-    for (const item of result.builtItems) {
-      const source = item.files.map((file) => file.content).join("\n");
-      for (const match of source.matchAll(/animate-\[([a-zA-Z][\w-]*)_/g)) {
-        const name = match[1];
-        if (!name || provided.has(name)) continue;
-        if (!item.css?.[`@keyframes ${name}`]) missing.push(`${item.name}: @keyframes ${name}`);
-      }
-    }
-    expect(missing).toEqual([]);
+    expect(css).toContain("@theme inline {\n  @keyframes probe-spin {\n    to {");
+    expect(css).toContain('@property --probe {\n  syntax: "<angle>";');
+    expect(css).toContain("@theme inline {\n  --probe: red;\n}");
+    expect(css).toContain(".dark {\n  --probe: blue;\n}");
   });
 });
 

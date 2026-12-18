@@ -13,7 +13,13 @@
 import { dirname, join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { type RegistryEntry, registry } from "@evaui/registry/registry";
+import {
+  type RegistryEntry,
+  getBlockEntries,
+  getPublicEntries,
+  getTemplateEntries,
+  registry,
+} from "@evaui/registry/registry";
 import { builtRegistryItemSchema } from "@evaui/schema";
 
 import { checkEntries, formatReport } from "./check";
@@ -107,18 +113,29 @@ if (!manifestFile && only.length === 0) {
     seen.add(entry.item.name);
   }
 
-  const indexUrl = pathToFileURL(join(sourceDir, "demos", "index.ts")).href;
-  const { demoLoaders } = (await import(indexUrl)) as { demoLoaders: Record<string, unknown> };
-  const shared = registry.filter((entry) => !entry.hidden && !APP_LEVEL_DEMOS.has(entry.item.name));
-  for (const entry of shared) {
-    if (!(entry.item.name in demoLoaders)) {
-      add(report, entry.item.name, "has no loader in demos/index.ts");
+  // Each kind of entry is lazy-loaded through its own index module.
+  const indexes = [
+    {
+      file: "demos/index.ts",
+      loaders: "demoLoaders",
+      entries: getPublicEntries().filter((entry) => !APP_LEVEL_DEMOS.has(entry.item.name)),
+    },
+    { file: "blocks/index.ts", loaders: "blockLoaders", entries: getBlockEntries() },
+    { file: "templates/index.ts", loaders: "templateLoaders", entries: getTemplateEntries() },
+  ];
+  for (const index of indexes) {
+    const mod = (await import(pathToFileURL(join(sourceDir, index.file)).href)) as Record<
+      string,
+      Record<string, unknown>
+    >;
+    const loaders = mod[index.loaders] ?? {};
+    const expected = new Set(index.entries.map((entry) => entry.item.name));
+    for (const name of expected) {
+      if (!(name in loaders)) add(report, name, `has no loader in ${index.file}`);
     }
-  }
-  const sharedNames = new Set(shared.map((entry) => entry.item.name));
-  for (const name of Object.keys(demoLoaders)) {
-    if (!sharedNames.has(name))
-      add(report, name, "demos/index.ts has a loader for an unknown item");
+    for (const name of Object.keys(loaders)) {
+      if (!expected.has(name)) add(report, name, `${index.file} has a loader for an unknown item`);
+    }
   }
 }
 

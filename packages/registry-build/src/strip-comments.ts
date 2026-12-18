@@ -80,12 +80,10 @@ export function stripComments(src: string): string {
     }
   }
 
-  return (
-    out
-      .replace(/[ \t]+$/gm, "")
-      .replace(/\n{3,}/g, "\n\n")
-      .replace(/^\s*\n/, "")
-      .trimStart()
-      .replace(/\s*$/, "\n")
-  );
+  return out
+    .replace(/[ \t]+$/gm, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .replace(/^\s*\n/, "")
+    .trimStart()
+    .replace(/\s*$/, "\n");
 }
