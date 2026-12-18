@@ -61,7 +61,7 @@ function StackingCardsDemo() {
       // biome-ignore lint/a11y/noNoninteractiveTabindex: a scroll area has to take focus to be scrolled with the keyboard
       tabIndex={0}
       aria-label="How we work"
-      className="h-[30rem] w-full max-w-3xl overflow-y-auto rounded-2xl border bg-background px-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:px-8"
+      className="h-[30rem] w-full max-w-3xl overflow-y-auto rounded-2xl border bg-background px-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 @lg:px-8"
     >
       <div className="flex h-44 flex-col justify-end pb-8">
         <h3 className="font-display font-semibold text-4xl tracking-tight">How we work</h3>
@@ -73,7 +73,7 @@ function StackingCardsDemo() {
         {steps.map((step, index) => (
           <StackingCard
             key={step.title}
-            className="grid h-80 items-center gap-6 overflow-hidden p-6 sm:grid-cols-2 sm:p-8"
+            className="grid h-80 items-center gap-6 overflow-hidden p-6 @lg:grid-cols-2 @lg:p-8"
             style={{
               color: "var(--card-foreground)",
               backgroundColor: `color-mix(in oklab, ${step.tone} 9%, var(--card))`,
@@ -81,7 +81,7 @@ function StackingCardsDemo() {
           >
             <div>
               <p className="text-muted-foreground text-sm tabular-nums">Step {index + 1}</p>
-              <h4 className="mt-2 text-balance font-display font-semibold text-2xl tracking-tight sm:text-3xl">
+              <h4 className="mt-2 text-balance font-display font-semibold text-2xl tracking-tight @lg:text-3xl">
                 {step.title}
               </h4>
               <p className="mt-3 text-pretty text-muted-foreground text-sm">{step.text}</p>
@@ -94,7 +94,7 @@ function StackingCardsDemo() {
               strokeWidth="5"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="hidden w-full sm:block"
+              className="hidden w-full @lg:block"
             >
               {step.art}
             </svg>

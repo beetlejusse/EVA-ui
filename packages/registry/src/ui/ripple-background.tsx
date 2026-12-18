@@ -28,9 +28,16 @@ const originClasses = {
   bottom: "top-full",
 } as const;
 
+const fade = "radial-gradient(closest-side, #000 45%, transparent 100%)";
+
 /**
  * Concentric rings with pulses moving out through them, for anything that
  * broadcasts, listens, or locates.
+ *
+ * The rings sit in one square field the size of the widest ring, masked so
+ * they fade out evenly toward its edge: the pattern dissolves into the
+ * surface instead of being cut off by it. Pulses start on the first ring and
+ * thin out as they travel.
  *
  * Pure CSS on transforms and opacity, so it works in server components. It is
  * a layer: place it first inside an element with `relative isolate`. Under
@@ -54,7 +61,8 @@ const RippleBackground = React.forwardRef<HTMLDivElement, RippleBackgroundProps>
     ref
   ) => {
     const widest = size + step * (rings - 1);
-    const ring = cn("-translate-x-1/2 -translate-y-1/2 absolute left-1/2", originClasses[origin]);
+    // Pulses grow from the first ring to the last, never from a speck.
+    const start = Math.min(1, size / widest);
 
     return (
       <div
@@ -69,43 +77,57 @@ const RippleBackground = React.forwardRef<HTMLDivElement, RippleBackgroundProps>
           {
             "--ripple-color": color,
             "--ripple-duration": `${duration}s`,
+            "--ripple-start": start.toFixed(3),
             ...style,
           } as React.CSSProperties
         }
         {...props}
       >
-        {Array.from({ length: rings }, (_, i) => {
-          const diameter = size + step * i;
-          return (
+        <div
+          className={cn(
+            "-translate-x-1/2 -translate-y-1/2 absolute left-1/2",
+            originClasses[origin]
+          )}
+          style={{ width: widest, height: widest, maskImage: fade, WebkitMaskImage: fade }}
+        >
+          {/* A soft glow at the source, so the center reads as where it all starts. */}
+          <div
+            className="absolute inset-0 rounded-full"
+            style={{
+              background: `radial-gradient(closest-side, color-mix(in oklab, ${color} 16%, transparent), color-mix(in oklab, ${color} 5%, transparent) ${Math.round(start * 100 + 20)}%, transparent)`,
+            }}
+          />
+
+          {Array.from({ length: rings }, (_, i) => {
+            const diameter = size + step * i;
+            return (
+              <span
+                key={diameter}
+                className="-translate-x-1/2 -translate-y-1/2 absolute top-1/2 left-1/2 rounded-full border border-(--ripple-color)"
+                style={{
+                  width: diameter,
+                  height: diameter,
+                  // Even falloff: each ring a little quieter than the one inside it.
+                  opacity: Number((0.42 - (0.3 * i) / Math.max(1, rings - 1)).toFixed(3)),
+                }}
+              />
+            );
+          })}
+
+          {Array.from({ length: pulses }, (_, i) => (
             <span
-              key={diameter}
-              className={cn(ring, "rounded-full border border-(--ripple-color)")}
-              style={{
-                width: diameter,
-                height: diameter,
-                opacity: Number((0.34 * (1 - i / rings) ** 1.4 + 0.03).toFixed(3)),
-                background: `color-mix(in oklab, ${color} ${Math.max(2, 9 - i * 1.6).toFixed(1)}%, transparent)`,
-              }}
-            />
-          );
-        })}
-        {Array.from({ length: pulses }, (_, i) => (
-          <span
-            // biome-ignore lint/suspicious/noArrayIndexKey: identical pulses, offset only in time
-            key={i}
-            className={cn(ring, "block")}
-            style={{ width: widest, height: widest }}
-          >
-            <span
+              // biome-ignore lint/suspicious/noArrayIndexKey: identical pulses, offset only in time
+              key={i}
               className={cn(
-                "block size-full rounded-full border-(--ripple-color) border-[1.5px] opacity-0",
-                "animate-[ripple-background_var(--ripple-duration)_cubic-bezier(0.2,0.5,0.6,1)_infinite] motion-reduce:animate-none",
+                "absolute inset-0 rounded-full border-(--ripple-color) border-2 opacity-0",
+                "shadow-[inset_0_0_24px_color-mix(in_oklab,var(--ripple-color)_22%,transparent)]",
+                "animate-[ripple-background_var(--ripple-duration)_cubic-bezier(0.25,0.6,0.4,1)_infinite] motion-reduce:animate-none",
                 paused && "[animation-play-state:paused]"
               )}
               style={{ animationDelay: `${((-duration / pulses) * i).toFixed(2)}s` }}
             />
-          </span>
-        ))}
+          ))}
+        </div>
       </div>
     );
   }

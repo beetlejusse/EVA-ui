@@ -50,7 +50,7 @@ const features = [
 
 function SpotlightCardDemo() {
   return (
-    <SpotlightGroup className="grid w-full max-w-4xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <SpotlightGroup className="grid w-full max-w-4xl gap-3 @lg:grid-cols-2 @4xl:grid-cols-3">
       {features.map((feature) => (
         <SpotlightCard key={feature.title} className="p-5">
           <span className="grid size-9 place-items-center rounded-lg border bg-background text-foreground">
@@ -113,7 +113,7 @@ function SpotlightCardColorDemo() {
     <SpotlightGroup
       size={460}
       intensity={1.3}
-      className="grid w-full max-w-3xl gap-3 sm:grid-cols-3"
+      className="grid w-full max-w-3xl gap-3 @lg:grid-cols-3"
     >
       {plans.map((plan) => (
         <SpotlightCard key={plan.name} color={plan.color}>

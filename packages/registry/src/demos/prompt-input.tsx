@@ -57,7 +57,7 @@ function PromptInputDemo() {
 
   return (
     <div className="w-full max-w-2xl">
-      <h3 className="mb-7 text-balance text-center font-display font-semibold text-3xl tracking-tight sm:text-4xl">
+      <h3 className="mb-7 text-balance text-center font-display font-semibold text-3xl tracking-tight @lg:text-4xl">
         What are we shipping today?
       </h3>
       <PromptInput

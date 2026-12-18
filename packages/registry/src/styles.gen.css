@@ -419,10 +419,13 @@
   @keyframes ripple-background {
     0% {
       opacity: 0;
-      transform: scale(0.12);
+      transform: scale(var(--ripple-start, 0.2));
     }
-    18% {
-      opacity: 0.75;
+    12% {
+      opacity: 0.7;
+    }
+    60% {
+      opacity: 0.32;
     }
     100% {
       opacity: 0;

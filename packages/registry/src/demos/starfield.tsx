@@ -12,7 +12,7 @@ function StarfieldDemo() {
     <div className="relative isolate flex h-[30rem] w-full flex-col items-center justify-center overflow-hidden px-6 text-center">
       <Starfield density={5} />
       <p className="text-muted-foreground text-sm">Launching 14 March</p>
-      <h3 className="mt-4 max-w-2xl text-balance font-display font-semibold text-4xl tracking-tight sm:text-6xl">
+      <h3 className="mt-4 max-w-2xl text-balance font-display font-semibold text-4xl tracking-tight @lg:text-6xl">
         Room to think, at last
       </h3>
     </div>

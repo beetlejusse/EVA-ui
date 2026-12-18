@@ -30,12 +30,12 @@ function RevealDemo() {
   return (
     <Replay>
       <RevealGroup
-        className="grid w-full max-w-3xl gap-3 sm:grid-cols-3"
+        className="grid w-full max-w-3xl gap-3 @lg:grid-cols-3"
         distance={36}
         blur={6}
         stagger={0.09}
       >
-        <div className={`${tile} relative min-h-56 justify-between overflow-hidden sm:col-span-2`}>
+        <div className={`${tile} relative min-h-56 justify-between overflow-hidden @lg:col-span-2`}>
           <div className="relative">
             <p className="text-muted-foreground text-sm">Launch week, day five</p>
             <h3 className="mt-1 max-w-xs font-display font-semibold text-3xl leading-tight tracking-tight">
@@ -116,7 +116,7 @@ function RevealDemo() {
 function RevealSidesDemo() {
   return (
     <Replay>
-      <div className="grid w-full max-w-2xl items-center gap-8 sm:grid-cols-2">
+      <div className="grid w-full max-w-2xl items-center gap-8 @lg:grid-cols-2">
         <Reveal from="start" distance={48}>
           <h3 className="font-display font-semibold text-3xl leading-tight tracking-tight">
             Plans that change when the weather does

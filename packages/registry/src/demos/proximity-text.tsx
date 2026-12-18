@@ -12,7 +12,7 @@ function ProximityTextDemo() {
         from={250}
         to={800}
         radius={180}
-        className="cursor-default font-display text-6xl leading-none tracking-tight sm:text-8xl"
+        className="cursor-default font-display text-6xl leading-none tracking-tight @lg:text-8xl"
       >
         Come a little closer
       </ProximityText>
@@ -28,7 +28,7 @@ function ProximityTextColorDemo() {
       effect="color"
       color="var(--foreground)"
       radius={170}
-      className="max-w-2xl cursor-default text-pretty font-display font-medium text-3xl text-muted-foreground/75 leading-[1.15] tracking-tight sm:text-4xl"
+      className="max-w-2xl cursor-default text-pretty font-display font-medium text-3xl text-muted-foreground/75 leading-[1.15] tracking-tight @lg:text-4xl"
     >
       Carry the light to the part you want to read. Nothing else on the page needs to change while
       you do.

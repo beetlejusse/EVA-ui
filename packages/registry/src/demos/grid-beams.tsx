@@ -8,7 +8,7 @@ function GridBeamsDemo() {
   return (
     <div className="relative isolate flex h-[30rem] w-full flex-col items-center justify-center overflow-hidden px-6 text-center">
       <GridBeams beams={14} />
-      <h3 className="max-w-2xl text-balance font-display font-semibold text-4xl tracking-tight sm:text-6xl">
+      <h3 className="max-w-2xl text-balance font-display font-semibold text-4xl tracking-tight @lg:text-6xl">
         Every request has a route
       </h3>
       <p className="mt-4 max-w-md text-muted-foreground">

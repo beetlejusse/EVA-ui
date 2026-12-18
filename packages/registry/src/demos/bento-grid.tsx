@@ -254,7 +254,7 @@ function BentoGridDemo() {
     <section aria-labelledby="bento-grid-demo-title" className="w-full max-w-5xl">
       <h2
         id="bento-grid-demo-title"
-        className="max-w-lg text-balance font-display font-semibold text-3xl tracking-tight sm:text-4xl"
+        className="max-w-lg text-balance font-display font-semibold text-3xl tracking-tight @lg:text-4xl"
       >
         The details are already done
       </h2>

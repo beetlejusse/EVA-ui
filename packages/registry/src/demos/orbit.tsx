@@ -40,7 +40,7 @@ const tile = "grid place-items-center rounded-xl border bg-card text-foreground 
 
 function OrbitDemo() {
   return (
-    <div className="grid w-full max-w-3xl items-center gap-10 md:grid-cols-2">
+    <div className="grid w-full max-w-3xl items-center gap-10 @2xl:grid-cols-2">
       <div>
         <h3 className="max-w-sm text-balance font-display font-semibold text-4xl leading-[1.05] tracking-tight">
           Everything you already use, in one place

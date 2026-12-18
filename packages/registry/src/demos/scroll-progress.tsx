@@ -29,7 +29,7 @@ function ScrollProgressDemo() {
   return (
     <div className="relative w-full max-w-xl overflow-hidden rounded-xl border bg-card shadow-sm">
       <ScrollProgress target={article} />
-      <div className="border-b px-6 pt-6 pb-4 sm:px-8">
+      <div className="border-b px-6 pt-6 pb-4 @lg:px-8">
         <h3 className="text-balance font-display font-semibold text-2xl tracking-tight">
           Every lighthouse has a rhythm
         </h3>
@@ -42,7 +42,7 @@ function ScrollProgressDemo() {
         aria-label="Article"
         className={`h-72 ${scroller} ${faded}`}
       >
-        <div className="space-y-4 px-6 py-5 text-[0.9375rem] text-foreground/85 leading-relaxed sm:px-8">
+        <div className="space-y-4 px-6 py-5 text-[0.9375rem] text-foreground/85 leading-relaxed @lg:px-8">
           <p>
             From the water, at night, one light looks much like another. So each tower keeps its own
             time. Two flashes and a long pause. One slow sweep every ten seconds. A sailor counts,

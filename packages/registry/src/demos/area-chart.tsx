@@ -125,7 +125,7 @@ const latency = [182, 176, 189, 204, 198, 187, 191, null, null, null, 246, 221, 
 
 function AreaChartGapsDemo() {
   return (
-    <div className="grid w-full max-w-3xl gap-4 md:grid-cols-2">
+    <div className="grid w-full max-w-3xl gap-4 @2xl:grid-cols-2">
       <Card className="gap-4">
         <CardHeader>
           <CardDescription>Checkout latency</CardDescription>

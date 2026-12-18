@@ -40,7 +40,7 @@ function ShaderCanvasDemo() {
         offset={14}
         interactive
       />
-      <h3 className="text-balance font-display font-semibold text-3xl tracking-tight sm:text-4xl">
+      <h3 className="text-balance font-display font-semibold text-3xl tracking-tight @lg:text-4xl">
         Thirty threads, forty lines of GLSL
       </h3>
     </div>
@@ -69,7 +69,7 @@ function ShaderCanvasUniformsDemo() {
           uniforms={{ u_count: count, u_wobble: wobble }}
         />
       </div>
-      <div className="grid gap-5 border-t p-5 sm:grid-cols-2">
+      <div className="grid gap-5 border-t p-5 @lg:grid-cols-2">
         <div className="grid gap-3">
           <Label>Rings</Label>
           <Slider

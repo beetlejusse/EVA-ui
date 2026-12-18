@@ -11,7 +11,7 @@ import type { DemoMap } from "./types";
 
 function TextRotatorDemo() {
   return (
-    <h3 className="text-center font-display font-semibold text-4xl leading-[1.05] tracking-tight sm:text-7xl">
+    <h3 className="text-center font-display font-semibold text-4xl leading-[1.05] tracking-tight @lg:text-7xl">
       Make{" "}
       <TextRotator
         words={["checkout", "settings", "onboarding", "search"]}
@@ -28,7 +28,7 @@ const effects = ["roll", "flip", "blur", "slide"] as const;
 
 function TextRotatorEffectsDemo() {
   return (
-    <div className="grid w-full max-w-2xl gap-x-10 gap-y-8 sm:grid-cols-2">
+    <div className="grid w-full max-w-2xl gap-x-10 gap-y-8 @lg:grid-cols-2">
       {effects.map((effect) => (
         <div key={effect} className="border-border border-s ps-5">
           <p className="font-mono text-muted-foreground text-xs">{effect}</p>

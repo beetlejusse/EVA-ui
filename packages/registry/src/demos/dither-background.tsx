@@ -8,7 +8,7 @@ function DitherBackgroundDemo() {
   return (
     <div className="relative isolate h-[30rem] w-full overflow-hidden px-6 pt-16 text-center">
       <DitherBackground level={0.2} />
-      <h3 className="mx-auto max-w-2xl text-balance font-display font-semibold text-4xl tracking-tight sm:text-6xl">
+      <h3 className="mx-auto max-w-2xl text-balance font-display font-semibold text-4xl tracking-tight @lg:text-6xl">
         One bit at a time
       </h3>
       <p className="mx-auto mt-4 max-w-md text-muted-foreground">
@@ -20,7 +20,7 @@ function DitherBackgroundDemo() {
 
 function DitherBackgroundCellsDemo() {
   return (
-    <div className="grid w-full max-w-3xl gap-4 sm:grid-cols-3">
+    <div className="grid w-full max-w-3xl gap-4 @lg:grid-cols-3">
       {[2, 4, 8].map((cell) => (
         <figure key={cell}>
           <div className="relative isolate h-56 overflow-hidden rounded-xl border bg-background">

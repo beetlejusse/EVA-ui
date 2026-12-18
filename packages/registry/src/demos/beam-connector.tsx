@@ -30,7 +30,7 @@ const Node = React.forwardRef<HTMLDivElement, { icon: IconName; label: string }>
   ({ icon, label }, ref) => (
     <div
       ref={ref}
-      className="relative z-10 grid size-11 place-items-center rounded-xl border bg-card shadow-sm sm:size-12"
+      className="relative z-10 grid size-11 place-items-center rounded-xl border bg-card shadow-sm @lg:size-12"
     >
       <HugeiconsIcon icon={icon} strokeWidth={1.8} className="size-5" />
       <span className="sr-only">{label}</span>
@@ -68,7 +68,7 @@ function BeamConnectorDemo() {
             paused={paused}
           />
         ))}
-        <div className="flex flex-col gap-5 sm:gap-6">
+        <div className="flex flex-col gap-5 @lg:gap-6">
           <Node ref={mail} icon={Mail01Icon} label="Mail" />
           <Node ref={calendar} icon={Calendar03Icon} label="Calendar" />
           <Node ref={files} icon={File01Icon} label="Documents" />

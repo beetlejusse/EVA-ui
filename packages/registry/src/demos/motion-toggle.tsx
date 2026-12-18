@@ -11,9 +11,9 @@ function MotionToggleDemo() {
   const [paused, setPaused] = React.useState(false);
 
   return (
-    <div className="relative isolate flex h-80 w-full max-w-3xl flex-col justify-end overflow-hidden rounded-2xl border bg-background p-6 sm:p-8">
+    <div className="relative isolate flex h-80 w-full max-w-3xl flex-col justify-end overflow-hidden rounded-2xl border bg-background p-6 @lg:p-8">
       <AuroraBackground paused={paused} />
-      <p className="max-w-sm text-balance font-display font-semibold text-2xl tracking-tight sm:text-3xl">
+      <p className="max-w-sm text-balance font-display font-semibold text-2xl tracking-tight @lg:text-3xl">
         Motion is welcome when people can turn it off
       </p>
       <MotionToggle

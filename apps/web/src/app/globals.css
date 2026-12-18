@@ -237,6 +237,27 @@
     transform: scale(1.25);
   }
 }
+/* Component-preview loading indicator (registry-demo.tsx). */
+@keyframes demo-fallback-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes demo-fallback-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
 
 @layer base {
   * {

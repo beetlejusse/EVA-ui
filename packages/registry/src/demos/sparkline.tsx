@@ -121,7 +121,7 @@ const tiles = [
 
 function SparklineVariantsDemo() {
   return (
-    <div className="grid w-full max-w-3xl gap-4 sm:grid-cols-3">
+    <div className="grid w-full max-w-3xl gap-4 @lg:grid-cols-3">
       {tiles.map((tile) => (
         <div key={tile.title} className="rounded-xl border bg-card p-5 shadow-sm">
           <p className="text-muted-foreground text-sm">{tile.title}</p>
