@@ -6,6 +6,8 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_DOCS_URL ?? "https://docs.evaui.dev",
   /** The marketing/home site — the docs header links back here. */
   siteOrigin: process.env.NEXT_PUBLIC_SITE_ORIGIN ?? "http://localhost:3000",
+  /** Social share preview (public/landing.png, 1200×630). */
+  ogImage: "/landing.png",
   /** Registry namespace — a stable technical identifier. */
   namespace: "@evaui",
   links: {
