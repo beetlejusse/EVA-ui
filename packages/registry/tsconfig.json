@@ -9,6 +9,7 @@
       "@/lib/utils": ["./src/lib/utils.ts"],
       "@/lib/*": ["./src/lib/*"],
       "@/components/ui/*": ["./src/ui/*"],
+      "@/components/*": ["./src/templates/*", "./src/blocks/*"],
       "@/registry/*": ["./src/*"]
     }
   },
