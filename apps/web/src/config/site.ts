@@ -27,6 +27,8 @@ export const docsIsExternal = Boolean(process.env.NEXT_PUBLIC_DOCS_URL);
 export const mainNav = [
   { title: "Docs", href: docsHref(), external: docsIsExternal },
   { title: "Components", href: "/components", external: false },
+  { title: "Blocks", href: "/blocks", external: false },
+  { title: "Templates", href: "/templates", external: false },
   { title: "Themes", href: "/themes", external: false },
 ] as const;
 

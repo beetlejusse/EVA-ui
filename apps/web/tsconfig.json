@@ -14,6 +14,11 @@
     "paths": {
       "@/lib/utils": ["../../packages/registry/src/lib/utils.ts"],
       "@/components/ui/*": ["../../packages/registry/src/ui/*"],
+      "@/components/*": [
+        "./src/components/*",
+        "../../packages/registry/src/templates/*",
+        "../../packages/registry/src/blocks/*"
+      ],
       "@/registry/*": ["../../packages/registry/src/*"],
       "@/*": ["./src/*"]
     }
