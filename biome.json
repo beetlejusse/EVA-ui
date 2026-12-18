@@ -15,6 +15,7 @@
       "**/public/r/**",
       "**/.source/**",
       "**/*.gen.ts",
+      "**/*.gen.css",
       "UNIT13/**",
       "client/**",
       "refference/**"
