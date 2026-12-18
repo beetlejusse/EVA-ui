@@ -13,6 +13,8 @@ export interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> {
   vertical?: boolean;
   /** Pause while the pointer is over the marquee or focus is inside it. */
   pauseOnHover?: boolean;
+  /** Stop where it is. Wire it to a pause control such as `MotionToggle`. */
+  paused?: boolean;
   /** Dissolve the leading and trailing edges instead of hard-cutting. */
   fade?: boolean;
   /** Rendered after every item, e.g. a dot, a star, or a slash. */
@@ -43,6 +45,7 @@ const Marquee = React.forwardRef<HTMLDivElement, MarqueeProps>(
       reverse = false,
       vertical = false,
       pauseOnHover = false,
+      paused = false,
       fade = true,
       separator,
       repeat = 4,
@@ -96,6 +99,7 @@ const Marquee = React.forwardRef<HTMLDivElement, MarqueeProps>(
                 ? "animate-[marquee-vertical_var(--marquee-duration)_linear_infinite] flex-col pb-[var(--marquee-gap)]"
                 : "animate-[marquee_var(--marquee-duration)_linear_infinite] items-center pr-[var(--marquee-gap)]",
               reverse && "[animation-direction:reverse]",
+              paused && "[animation-play-state:paused]",
               pauseOnHover &&
                 "group-focus-within/marquee:[animation-play-state:paused] group-hover/marquee:[animation-play-state:paused]"
             )}
