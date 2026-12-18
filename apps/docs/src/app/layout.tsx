@@ -41,6 +41,30 @@ export const metadata: Metadata = {
     ],
     apple: "/icon-light.png",
   },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: siteConfig.url,
+    title: `${siteConfig.name} Documentation`,
+    description: siteConfig.description,
+    siteName: siteConfig.shortName,
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} Documentation`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} Documentation`,
+    description: siteConfig.description,
+    images: [siteConfig.ogImage],
+    site: "@vishaaltwts",
+    creator: "@vishaaltwts",
+  },
   robots: { index: true, follow: true },
 };
 
