@@ -47,7 +47,7 @@ function DockDemo() {
         aria-live="polite"
         className="flex flex-1 flex-col items-center justify-center text-center"
       >
-        <p className="font-display font-semibold text-4xl tracking-tight sm:text-5xl">{place}</p>
+        <p className="font-display font-semibold text-4xl tracking-tight @lg:text-5xl">{place}</p>
         <p className="mt-3 text-balance text-muted-foreground">{line}</p>
       </div>
       <Dock label="Workspace" className="max-sm:[&>:nth-child(n+7)]:hidden">
@@ -88,7 +88,7 @@ function DockVerticalDemo() {
       <svg
         viewBox="0 0 360 260"
         aria-hidden="true"
-        className="absolute inset-y-8 end-5 h-80 max-w-[60%] text-primary sm:end-8 sm:max-w-[70%]"
+        className="absolute inset-y-8 end-5 h-80 max-w-[60%] text-primary @lg:end-8 @lg:max-w-[70%]"
         fill="none"
       >
         <rect x="24" y="20" width="312" height="220" rx="10" className="fill-card stroke-border" />

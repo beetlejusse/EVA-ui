@@ -9,10 +9,10 @@ import type { DemoMap } from "./types";
 
 function CircularTextDemo() {
   return (
-    <div className="flex w-full max-w-3xl flex-col gap-10 sm:flex-row sm:items-end sm:justify-between">
+    <div className="flex w-full max-w-3xl flex-col gap-10 @lg:flex-row @lg:items-end @lg:justify-between">
       <div>
         <p className="text-muted-foreground text-sm">Harbor, 2026</p>
-        <h3 className="mt-3 max-w-md text-balance font-display font-semibold text-5xl leading-none tracking-tight sm:text-6xl">
+        <h3 className="mt-3 max-w-md text-balance font-display font-semibold text-5xl leading-none tracking-tight @lg:text-6xl">
           Forty ferries, one timetable
         </h3>
       </div>
@@ -53,7 +53,7 @@ function CircularTextSealDemo() {
         size={136}
         duration={40}
         reverse
-        className="-end-6 -top-8 absolute rounded-full bg-foreground p-2.5 font-semibold text-background shadow-lg sm:-end-12"
+        className="-end-6 -top-8 absolute rounded-full bg-foreground p-2.5 font-semibold text-background shadow-lg @lg:-end-12"
       >
         <span className="block text-center leading-none">
           <span className="block text-[0.625rem]">No.</span>

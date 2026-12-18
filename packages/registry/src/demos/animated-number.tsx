@@ -16,7 +16,7 @@ const dollars = { style: "currency", currency: "USD", maximumFractionDigits: 0 }
 function AnimatedNumberDemo() {
   const [yearly, setYearly] = React.useState(false);
   return (
-    <div className="w-full max-w-md rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
+    <div className="w-full max-w-md rounded-2xl border bg-card p-6 shadow-sm @lg:p-8">
       <div className="flex items-center justify-between gap-4">
         <h3 className="font-medium">Studio plan</h3>
         <div className="flex items-center gap-2">
@@ -33,7 +33,7 @@ function AnimatedNumberDemo() {
         <AnimatedNumber
           value={yearly ? 1180 : 118}
           format={dollars}
-          className="font-display font-semibold text-5xl tracking-tight sm:text-7xl"
+          className="font-display font-semibold text-5xl tracking-tight @lg:text-7xl"
         />
         <span className="whitespace-nowrap text-muted-foreground">
           {yearly ? "a year" : "a month"}
@@ -76,7 +76,7 @@ function AnimatedNumberCounterDemo() {
           <HugeiconsIcon icon={PlusSignIcon} strokeWidth={2} />
         </Button>
       </div>
-      <div className="sm:text-end">
+      <div className="@lg:text-end">
         <p className="text-muted-foreground text-sm">Total</p>
         <AnimatedNumber
           value={seats * 12.5}
@@ -111,7 +111,7 @@ function AnimatedNumberFormatsDemo() {
   const [run, setRun] = React.useState(0);
   return (
     <div className="flex w-full flex-col items-center gap-10">
-      <dl key={run} className="grid w-full max-w-3xl gap-8 sm:grid-cols-3">
+      <dl key={run} className="grid w-full max-w-3xl gap-8 @lg:grid-cols-3">
         {stats.map(({ label, value, format }) => (
           <div key={label} className="flex flex-col-reverse gap-2 border-border border-s ps-5">
             <dt className="text-muted-foreground text-sm">{label}</dt>

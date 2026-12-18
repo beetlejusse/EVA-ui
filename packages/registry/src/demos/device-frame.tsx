@@ -31,7 +31,7 @@ const splits = [318, 311, 306, 309, 315, 303, 298];
 function RunningWeb() {
   return (
     <div className="flex h-96 text-sm">
-      <nav className="hidden w-40 shrink-0 border-e bg-muted/30 p-3 sm:block">
+      <nav className="hidden w-40 shrink-0 border-e bg-muted/30 p-3 @lg:block">
         <p className="px-2 py-1.5 font-display font-semibold text-base tracking-tight">Stride</p>
         <ul className="mt-3 space-y-0.5">
           {["Overview", "Runs", "Routes", "Shoes", "Goals"].map((item, index) => (
@@ -44,7 +44,7 @@ function RunningWeb() {
           ))}
         </ul>
       </nav>
-      <div className="min-w-0 flex-1 p-5 sm:p-6 sm:pe-36">
+      <div className="min-w-0 flex-1 p-5 @lg:p-6 @lg:pe-36">
         <p className="font-display font-semibold text-xl tracking-tight">This week</p>
         <dl className="mt-4 grid grid-cols-3 gap-4">
           {[
@@ -147,11 +147,11 @@ function RunningPhone() {
 
 function DeviceFrameDemo() {
   return (
-    <div className="relative w-full max-w-3xl pb-10 sm:pe-16">
+    <div className="relative w-full max-w-3xl pb-10 @lg:pe-16">
       <BrowserFrame url="stride.evaui.dev/overview">
         <RunningWeb />
       </BrowserFrame>
-      <PhoneFrame className="absolute end-0 bottom-0 w-28 sm:w-48">
+      <PhoneFrame className="absolute end-0 bottom-0 w-28 @lg:w-48">
         <RunningPhone />
       </PhoneFrame>
     </div>
@@ -224,7 +224,7 @@ function Poster() {
 
 function DeviceFramePhonesDemo() {
   return (
-    <div className="flex w-full max-w-lg items-center justify-center gap-4 sm:gap-8">
+    <div className="flex w-full max-w-lg items-center justify-center gap-4 @lg:gap-8">
       <PhoneFrame className="max-w-56">
         <RunList />
       </PhoneFrame>

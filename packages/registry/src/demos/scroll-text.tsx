@@ -12,7 +12,7 @@ import type { DemoMap } from "./types";
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="w-full max-w-3xl overflow-hidden rounded-2xl border bg-card shadow-sm has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50">
-      <div className="flex items-center justify-between gap-4 border-b px-6 py-3 text-sm sm:px-10">
+      <div className="flex items-center justify-between gap-4 border-b px-6 py-3 text-sm @lg:px-10">
         <p className="font-medium">{title}</p>
         <p className="flex items-center gap-1.5 text-muted-foreground">
           Scroll to read
@@ -23,7 +23,7 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
         aria-label={title}
         // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling region has to be reachable by keyboard
         tabIndex={0}
-        className="h-[26rem] overflow-y-auto px-6 outline-none [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_80%,transparent)] sm:px-10"
+        className="h-[26rem] overflow-y-auto px-6 outline-none [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_80%,transparent)] @lg:px-10"
       >
         {children}
       </section>
@@ -37,7 +37,7 @@ function ScrollTextDemo() {
       <div className="pt-28 pb-52">
         <ScrollText
           range={[0.4, 0.7]}
-          className="text-pretty font-display font-medium text-2xl leading-[1.2] tracking-tight sm:text-4xl"
+          className="text-pretty font-display font-medium text-2xl leading-[1.2] tracking-tight @lg:text-4xl"
         >
           Most software asks for your attention. The best of it gives some back. It opens quickly,
           says one thing clearly, and remembers where you left off. It does not celebrate itself, or
@@ -94,7 +94,7 @@ function ScrollTextLinesDemo() {
             <ScrollText
               dim={0.12}
               range={[0.28, 0.5]}
-              className="text-balance font-display font-semibold text-3xl leading-[1.1] tracking-tight sm:text-5xl"
+              className="text-balance font-display font-semibold text-3xl leading-[1.1] tracking-tight @lg:text-5xl"
             >
               {principle}
             </ScrollText>

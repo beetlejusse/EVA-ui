@@ -51,8 +51,11 @@ export function PreviewStage({
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_0%,color-mix(in_oklch,var(--primary)_10%,transparent),transparent)]" />
         </>
       )}
-      {/* `min-w-0`: wide demos (e.g. a marquee track) must not stretch the stage. */}
-      <div className="relative w-full min-w-0">
+      {/* `min-w-0`: wide demos (e.g. a marquee track) must not stretch the stage.
+          `@container`: demos lay themselves out by the stage's width (their
+          `@lg:`-style variants), so dragging the resize handle behaves like a
+          real narrow screen instead of clipping a desktop layout. */}
+      <div className="@container relative w-full min-w-0">
         {bleed || flush ? children : <div className="flex justify-center">{children}</div>}
       </div>
       {resizable ? (

@@ -2,12 +2,44 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 
+import { preloadDemos } from "@/components/registry/registry-demo";
 import { cn } from "@/lib/utils";
 
 export interface ComponentNavGroup {
   category: string;
   items: { name: string; title: string; isNew?: boolean }[];
+}
+
+/** Start fetching a component's demos as soon as the visitor reaches for its link. */
+function preloadProps(name: string) {
+  const preload = () => void preloadDemos(name);
+  return { onPointerEnter: preload, onFocus: preload, onTouchStart: preload };
+}
+
+/**
+ * Once the current page has settled, fetch the demos of the components either
+ * side of it, so stepping through the catalog in order never waits.
+ */
+function usePreloadNeighbors(groups: ComponentNavGroup[], pathname: string) {
+  useEffect(() => {
+    const items = groups.flatMap((g) => g.items);
+    const index = items.findIndex((item) => pathname === `/components/${item.name}`);
+    if (index === -1) return;
+    const neighbors = [items[index + 1], items[index - 1]].filter(
+      (item): item is (typeof items)[number] => item !== undefined
+    );
+    const run = () => {
+      for (const item of neighbors) void preloadDemos(item.name);
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(run, { timeout: 3000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(run, 1200);
+    return () => clearTimeout(id);
+  }, [groups, pathname]);
 }
 
 /**
@@ -28,6 +60,7 @@ export function MobileComponentNav({ groups }: { groups: ComponentNavGroup[] }) 
             key={item.name}
             href={href}
             aria-current={active ? "page" : undefined}
+            {...preloadProps(item.name)}
             className={cn(
               "shrink-0 rounded-full border px-3 py-1.5 text-sm transition-colors",
               active
@@ -49,6 +82,7 @@ export function MobileComponentNav({ groups }: { groups: ComponentNavGroup[] }) 
  */
 export function ComponentNav({ groups }: { groups: ComponentNavGroup[] }) {
   const pathname = usePathname();
+  usePreloadNeighbors(groups, pathname);
 
   return (
     <nav aria-label="Components" className="space-y-7 text-sm">
@@ -66,6 +100,7 @@ export function ComponentNav({ groups }: { groups: ComponentNavGroup[] }) {
                   <Link
                     href={href}
                     aria-current={active ? "page" : undefined}
+                    {...preloadProps(item.name)}
                     className={cn(
                       "-ml-px block border-l-2 py-1.5 pl-4 transition-colors",
                       active
@@ -74,11 +109,6 @@ export function ComponentNav({ groups }: { groups: ComponentNavGroup[] }) {
                     )}
                   >
                     {item.title}
-                    {item.isNew ? (
-                      <span className="ml-2 inline-block size-1.5 rounded-full bg-brand align-middle">
-                        <span className="sr-only">, new</span>
-                      </span>
-                    ) : null}
                   </Link>
                 </li>
               );

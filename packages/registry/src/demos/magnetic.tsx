@@ -17,8 +17,8 @@ import type { DemoMap } from "./types";
 
 function MagneticDemo() {
   return (
-    <div className="flex w-full max-w-3xl flex-col items-center justify-between gap-12 py-8 sm:flex-row">
-      <h3 className="max-w-md text-balance text-center font-display font-semibold text-4xl leading-[1.05] tracking-tight sm:text-start sm:text-5xl">
+    <div className="flex w-full max-w-3xl flex-col items-center justify-between gap-12 py-8 @lg:flex-row">
+      <h3 className="max-w-md text-balance text-center font-display font-semibold text-4xl leading-[1.05] tracking-tight @lg:text-start @lg:text-5xl">
         Have something in mind? Tell us about it.
       </h3>
       <Magnetic range={90} strength={0.4} className="shrink-0">

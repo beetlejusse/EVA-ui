@@ -29,7 +29,7 @@ function TextRevealDemo() {
       <TextReveal
         as="h3"
         effect="blur"
-        className="max-w-2xl text-balance text-center font-display font-semibold text-4xl leading-[1.05] tracking-tight sm:text-6xl"
+        className="max-w-2xl text-balance text-center font-display font-semibold text-4xl leading-[1.05] tracking-tight @lg:text-6xl"
       >
         Interfaces people <span className="text-primary">remember</span> the next morning
       </TextReveal>
@@ -42,7 +42,7 @@ const effects = ["rise", "blur", "mask", "fade"] as const;
 function TextRevealEffectsDemo() {
   return (
     <Replay>
-      <div className="grid w-full max-w-2xl gap-x-10 gap-y-8 sm:grid-cols-2">
+      <div className="grid w-full max-w-2xl gap-x-10 gap-y-8 @lg:grid-cols-2">
         {effects.map((effect) => (
           <div key={effect} className="border-border border-l pl-5">
             <p className="font-mono text-muted-foreground text-xs">{effect}</p>
@@ -67,7 +67,7 @@ function TextRevealLettersDemo() {
         by="letter"
         effect="mask"
         duration={0.7}
-        className="font-bold font-display text-6xl tracking-tighter sm:text-8xl"
+        className="font-bold font-display text-6xl tracking-tighter @lg:text-8xl"
       >
         Copenhagen
       </TextReveal>

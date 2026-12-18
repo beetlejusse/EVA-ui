@@ -8,7 +8,7 @@ function TopographyBackgroundDemo() {
   return (
     <div className="relative isolate flex h-[30rem] w-full flex-col items-center justify-center overflow-hidden px-6 text-center">
       <TopographyBackground />
-      <h3 className="max-w-xl text-balance font-display font-semibold text-4xl tracking-tight sm:text-6xl">
+      <h3 className="max-w-xl text-balance font-display font-semibold text-4xl tracking-tight @lg:text-6xl">
         Find the high ground
       </h3>
       <p className="mt-4 max-w-sm text-muted-foreground">

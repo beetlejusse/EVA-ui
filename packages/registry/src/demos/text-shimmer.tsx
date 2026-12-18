@@ -34,7 +34,7 @@ function TextShimmerHeadingDemo() {
       duration={3.5}
       spread="28%"
       highlight="var(--primary)"
-      className="text-center font-display font-semibold text-5xl tracking-tight sm:text-6xl"
+      className="text-center font-display font-semibold text-5xl tracking-tight @lg:text-6xl"
     >
       Something is coming
     </TextShimmer>

@@ -11,7 +11,7 @@ import type { DemoMap } from "./types";
 
 function GradientTextDemo() {
   return (
-    <h3 className="text-center font-bold font-display text-5xl leading-none tracking-tight sm:text-8xl">
+    <h3 className="text-center font-bold font-display text-5xl leading-none tracking-tight @lg:text-8xl">
       Golden hour,
       <br />
       <GradientText>every hour</GradientText>
@@ -48,7 +48,7 @@ function GradientTextColorsDemo() {
               colors={colors}
               duration={8}
               paused={paused}
-              className="font-display font-semibold text-4xl tracking-tight sm:text-5xl"
+              className="font-display font-semibold text-4xl tracking-tight @lg:text-5xl"
             >
               {name}
             </GradientText>
@@ -75,7 +75,7 @@ function GradientTextStaticDemo() {
           "var(--foreground)",
           "color-mix(in oklab, var(--foreground) 40%, var(--background))",
         ]}
-        className="font-bold font-display text-8xl leading-none tracking-tight sm:text-9xl"
+        className="font-bold font-display text-8xl leading-none tracking-tight @lg:text-9xl"
       >
         3.0
       </GradientText>

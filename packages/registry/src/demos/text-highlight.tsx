@@ -26,7 +26,7 @@ function Replay({ children }: { children: React.ReactNode }) {
 function TextHighlightDemo() {
   return (
     <Replay>
-      <h3 className="max-w-3xl text-balance text-center font-display font-semibold text-4xl leading-[1.15] tracking-tight sm:text-6xl">
+      <h3 className="max-w-3xl text-balance text-center font-display font-semibold text-4xl leading-[1.15] tracking-tight @lg:text-6xl">
         We read <TextHighlight variant="marker">every support ticket</TextHighlight> before writing{" "}
         <TextHighlight variant="circle" delay={0.7}>
           one line
@@ -46,10 +46,10 @@ function TextHighlightVariantsDemo() {
         {variants.map((variant, index) => (
           <li
             key={variant}
-            className="flex flex-col gap-2 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+            className="flex flex-col gap-2 py-4 @lg:flex-row @lg:items-baseline @lg:justify-between @lg:gap-6"
           >
             <span className="font-mono text-muted-foreground text-xs">{variant}</span>
-            <span className="font-display font-medium text-2xl tracking-tight sm:text-3xl">
+            <span className="font-display font-medium text-2xl tracking-tight @lg:text-3xl">
               Ship when{" "}
               <TextHighlight variant={variant} delay={index * 0.2}>
                 it feels right

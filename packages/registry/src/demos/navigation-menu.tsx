@@ -69,7 +69,7 @@ type MenuEntry = (typeof products)[number];
 
 function MenuEntries({ entries }: { entries: MenuEntry[] }) {
   return (
-    <ul className="grid w-64 gap-1 sm:w-80">
+    <ul className="grid w-64 gap-1 @lg:w-80">
       {entries.map((entry) => (
         <li key={entry.href}>
           <NavigationMenuLink asChild>

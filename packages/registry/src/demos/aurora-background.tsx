@@ -13,7 +13,7 @@ function AuroraBackgroundDemo() {
   return (
     <div className="relative isolate flex h-[30rem] w-full flex-col items-center justify-end overflow-hidden px-6 pb-16 text-center">
       <AuroraBackground />
-      <h3 className="max-w-xl text-balance font-display font-semibold text-4xl tracking-tight sm:text-5xl">
+      <h3 className="max-w-xl text-balance font-display font-semibold text-4xl tracking-tight @lg:text-5xl">
         Quiet skies over a loud launch
       </h3>
       <p className="mt-4 max-w-md text-muted-foreground">

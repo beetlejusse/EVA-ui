@@ -59,7 +59,7 @@ function CarouselMultipleDemo() {
       <Carousel aria-label="Theme tokens" opts={{ align: "start", slidesToScroll: "auto" }}>
         <CarouselContent className="-ms-3">
           {swatches.map((swatch) => (
-            <CarouselItem key={swatch.name} className="basis-1/2 ps-3 sm:basis-1/3">
+            <CarouselItem key={swatch.name} className="basis-1/2 ps-3 @lg:basis-1/3">
               <div
                 className={`flex aspect-square items-end rounded-lg border p-3 font-medium text-sm ${swatch.className}`}
               >

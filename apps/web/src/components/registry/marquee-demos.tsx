@@ -75,7 +75,7 @@ export function MarqueeVerticalDemo() {
       <Marquee vertical duration={30} gap="1rem" className="h-72">
         {cards}
       </Marquee>
-      <Marquee vertical reverse duration={30} gap="1rem" className="hidden h-72 sm:flex">
+      <Marquee vertical reverse duration={30} gap="1rem" className="hidden h-72 @lg:flex">
         {cards}
       </Marquee>
     </div>

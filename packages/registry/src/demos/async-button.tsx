@@ -68,7 +68,7 @@ const states: AsyncButtonState[] = ["idle", "pending", "success", "error"];
 
 function AsyncButtonStatesDemo() {
   return (
-    <div className="grid w-full max-w-lg gap-x-8 gap-y-5 sm:grid-cols-[auto_1fr_1fr_auto] sm:items-center">
+    <div className="grid w-full max-w-lg gap-x-8 gap-y-5 @lg:grid-cols-[auto_1fr_1fr_auto] @lg:items-center">
       {states.map((state) => (
         <React.Fragment key={state}>
           <p className="font-mono text-muted-foreground text-xs max-sm:mt-2">{state}</p>

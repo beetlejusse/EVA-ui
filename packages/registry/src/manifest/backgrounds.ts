@@ -491,8 +491,9 @@ export const backgroundEntries: RegistryEntry[] = [
       registryDependencies: ["@evaui/utils"],
       css: {
         "@keyframes ripple-background": {
-          "0%": { opacity: 0, transform: "scale(0.12)" },
-          "18%": { opacity: 0.75 },
+          "0%": { opacity: 0, transform: "scale(var(--ripple-start, 0.2))" },
+          "12%": { opacity: 0.7 },
+          "60%": { opacity: 0.32 },
           "100%": { opacity: 0, transform: "scale(1)" },
         },
       },

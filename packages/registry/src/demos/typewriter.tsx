@@ -11,7 +11,7 @@ import type { DemoMap } from "./types";
 
 function TypewriterDemo() {
   return (
-    <h3 className="font-bold font-display text-4xl leading-none tracking-tight sm:text-7xl">
+    <h3 className="font-bold font-display text-4xl leading-none tracking-tight @lg:text-7xl">
       Copy the code.
       <br />
       Keep the <Typewriter text={["weekend.", "control.", "credit."]} className="text-primary" />

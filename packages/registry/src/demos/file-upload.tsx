@@ -79,7 +79,7 @@ function FileUploadImagesDemo() {
           <p key={message}>{message}</p>
         ))}
       </div>
-      <FileUploadList className="sm:grid-cols-2">
+      <FileUploadList className="@lg:grid-cols-2">
         {files.map((file) => (
           <FileUploadItem key={`${file.name}-${file.size}-${file.lastModified}`} file={file}>
             <FileUploadItemDelete />
