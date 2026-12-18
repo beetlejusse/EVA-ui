@@ -3,7 +3,7 @@ export const siteConfig = {
   shortName: "EvaUI Docs",
   description: "Documentation for EvaUI — the copy-paste UI library on the shadcn registry.",
   /** This docs site's own origin (metadata / OG absolute URLs). */
-  url: process.env.NEXT_PUBLIC_DOCS_URL ?? "https://docs.evaui.dev",
+  url: process.env.NEXT_PUBLIC_DOCS_URL ?? "https://docs.evaui.tech",
   /** The marketing/home site — the docs header links back here. */
   siteOrigin: process.env.NEXT_PUBLIC_SITE_ORIGIN ?? "http://localhost:3000",
   /** Social share preview (public/landing.png, 1200×630). */

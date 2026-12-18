@@ -4,7 +4,7 @@ export const siteConfig = {
   description:
     "An open-source UI library delivered through the shadcn registry. Install a component and its real source lands in your repo — accessible, animated, themeable, and free of any runtime dependency on us.",
   tagline: "Components that live in your repo, not your node_modules.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://evaui.dev",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://evaui.tech",
   ogImage: "/landing.png",
   /** Registry namespace — a stable technical identifier, not the display name. */
   namespace: "@evaui",
